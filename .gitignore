@@ -1,0 +1,72 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules/
+dist/
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+*.env
+
+# Node modules
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+*.env
+
+# OS files
+.DS_Store
+
+# Log files
+*.log
+
+# Ignore all JSON except package.json and tsconfig*.json
+!package.json
+!tsconfig.json
+!tsconfig.*.json
+*.json
+
+# Vite cache
+.vite/
+
+# Mac system files
+.AppleDouble
+.LSOverride
+
+# VSCode settings
+.vscode/
+
+# Ignore coverage reports
+coverage/
+
+# Ignore local test/mocks
+src/mocks/
+
+# Ignore lock files (optional, if you want to force npm install to always resolve)
+# package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Ignore rem like.json files
+rem*.json
