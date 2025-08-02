@@ -103,13 +103,25 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLogin }) => {
     }
   };
 
-  const fillDemoCredentials = () => {
-    setFormData({
-      name: 'Demo User',
-      email: 'demo@mindmesh.com',
-      password: 'demo123'
-    });
-    setIsLogin(true);
+  const handleDemoLogin = async () => {
+    setIsLoading(true);
+    try {
+      const result = await AuthService.login({
+        email: 'demo@example.com',
+        password: 'demo123'
+      });
+      
+      if (result.success && result.user) {
+        toast.success('Welcome to MindMesh!');
+        onLogin(result.user);
+      } else {
+        toast.error('Demo login failed. Please sign up for a new account.');
+      }
+    } catch (error) {
+      toast.error('Demo login failed. Please sign up for a new account.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -340,11 +352,15 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLogin }) => {
               Try the demo account:
             </p>
             <button
-              onClick={fillDemoCredentials}
+              onClick={handleDemoLogin}
               className="w-full text-xs text-purple-300 hover:text-purple-200 transition-colors"
             >
-              Email: demo@mindmesh.com | Password: demo123
+              Email: demo@example.com | Password: demo123
             </button>
+          </div>
+
+          <div className="text-center text-sm text-gray-400 mt-4">
+            <p>Need help? Contact support</p>
           </div>
         </div>
       </motion.div>

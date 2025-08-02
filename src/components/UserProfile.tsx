@@ -12,8 +12,22 @@ interface UserProfileProps {
 }
 
 export const UserProfile: React.FC<UserProfileProps> = ({ user, moodHistory, currentStreak }) => {
-  const memberSince = Math.floor((new Date().getTime() - user.joinDate.getTime()) / (1000 * 60 * 60 * 24));
-  const hasData = moodHistory.length > 0;
+  // Add error handling and debugging
+  console.log('UserProfile render:', { user, moodHistory, currentStreak });
+  
+  if (!user) {
+    return (
+      <div className="max-w-6xl mx-auto space-y-8">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-gray-900">Profile Not Available</h1>
+          <p className="text-gray-600">Please log in to view your profile.</p>
+        </div>
+      </div>
+    );
+  }
+
+  const memberSince = Math.floor((new Date().getTime() - new Date(user.joinDate).getTime()) / (1000 * 60 * 60 * 24));
+  const hasData = moodHistory && moodHistory.length > 0;
   
   const ProfileStat = ({ icon: Icon, label, value, color }: any) => (
     <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
@@ -78,7 +92,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({ user, moodHistory, cur
               <Calendar className="w-5 h-5 text-gray-400" />
               <div>
                 <div className="text-sm text-gray-500">Member Since</div>
-                <div className="font-medium text-gray-900">{format(user.joinDate, 'MMMM dd, yyyy')}</div>
+                <div className="font-medium text-gray-900">{format(new Date(user.joinDate), 'MMMM dd, yyyy')}</div>
               </div>
             </div>
             
@@ -86,7 +100,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({ user, moodHistory, cur
               <Heart className="w-5 h-5 text-gray-400" />
               <div>
                 <div className="text-sm text-gray-500">Favorite Emotion</div>
-                <div className="font-medium text-gray-900 capitalize">{user.stats.favoriteEmotion}</div>
+                <div className="font-medium text-gray-900 capitalize">{user.stats?.favoriteEmotion || 'neutral'}</div>
               </div>
             </div>
           </div>
@@ -96,7 +110,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({ user, moodHistory, cur
               <Settings className="w-5 h-5 text-gray-400" />
               <div>
                 <div className="text-sm text-gray-500">Theme Preference</div>
-                <div className="font-medium text-gray-900 capitalize">{user.preferences.theme}</div>
+                <div className="font-medium text-gray-900 capitalize">{user.preferences?.theme || 'auto'}</div>
               </div>
             </div>
             

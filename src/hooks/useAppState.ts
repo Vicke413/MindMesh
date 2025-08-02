@@ -46,21 +46,22 @@ export const useAppState = () => {
   };
 
   // On app load, check for logged-in user and auto-login if present
-  useEffect(() => {
-    const email = localStorage.getItem('mindmesh_loggedInUser');
-    if (email) {
-      const usersRaw = localStorage.getItem('mindmesh_users');
-      if (usersRaw) {
-        try {
-          const usersObj = JSON.parse(usersRaw);
-          const user = usersObj[email];
-          if (user) {
-            setUser(user);
-          }
-        } catch {}
-      }
-    }
-  }, []);
+  // REMOVED: Auto-login functionality - users must always go through login/signup
+  // useEffect(() => {
+  //   const email = localStorage.getItem('mindmesh_loggedInUser');
+  //   if (email) {
+  //     const usersRaw = localStorage.getItem('mindmesh_users');
+  //     if (usersRaw) {
+  //       try {
+  //         const usersObj = JSON.parse(usersRaw);
+  //         const user = usersObj[email];
+  //         if (user) {
+  //           setUser(user);
+  //         }
+  //       } catch {}
+  //     }
+  //   }
+  // }, []);
 
   const setEmotionalState = (emotionalState: EmotionalState) => {
     setState(prev => ({ ...prev, emotionalState }));
